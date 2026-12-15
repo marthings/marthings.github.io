@@ -3,7 +3,7 @@
   <head>
     {% include head.html %}
   </head>
-  <body class="{{ page.class }}">
+  <body class="{% if page.color %}case bg-{{ page.color }} text-{{ page.color }}{% else %}{{ page.class }}{% endif %}">
 
     {% include header.html %}
 

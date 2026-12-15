@@ -31,6 +31,22 @@ url: https://marthings.github.io # the base hostname & protocol for your site, e
 # Theme settings
 theme: null
 
+# Collection for work and personal projects. Permalink keeps
+# existing case URLs (/case/nokkit, /case/lek) working on GitHub Pages:
+# Jekyll writes /case/:name/index.html, Pages serves both /case/:name
+# and /case/:name/ (and still handles the extensionless URL used today).
+collections:
+  projects:
+    output: true
+    permalink: /case/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
