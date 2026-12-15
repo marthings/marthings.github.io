@@ -1,8 +1,18 @@
+@view-transition {
+  navigation: auto;
+}
+
 @layer styles {
+  html {
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
   body {
     font-family: var(--font);
     font-size: var(--font-size-m);
     font-weight: var(--font-weight-regular);
+    font-kerning: normal;
+    letter-spacing: 0;
     line-height: var(--line-height);
     color: var(--color-text);
     background-color: var(--color-bg);
@@ -13,7 +23,7 @@
 
   @media (min-width: 768px) {
     body {
-      padding: var(--space-l) var(--space-l) var(--space-xl);
+      padding: var(--space-l);
     }
   }
 
@@ -39,17 +49,20 @@
   h3 {
     font-size: var(--font-size-m);
     letter-spacing: 0;
+    line-height: var(--line-height);
     margin-top: var(--space);
     margin-bottom: var(--space-s);
   }
 
   p {
     margin-bottom: var(--space);
+    max-width: var(--measure);
   }
 
   ul {
     margin-bottom: var(--space);
     padding-left: 1.25rem;
+    max-width: var(--measure);
   }
 
   li {
@@ -59,7 +72,7 @@
   a {
     color: var(--color-text);
     text-decoration: underline;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.2em;
   }
 
   a:hover {
@@ -78,10 +91,12 @@
 
   .text-xs {
     font-size: var(--font-size-s);
+    line-height: var(--line-height);
   }
 
   .lead {
     margin-bottom: var(--space);
+    max-width: var(--measure);
   }
 
   .hero-title {
@@ -89,6 +104,28 @@
     margin-bottom: var(--space-xl);
     letter-spacing: -0.035em;
     font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-s);
+    top: var(--space-s);
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    text-decoration: underline;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:visited {
+    color: var(--color-bg);
+  }
+
+  .skip-link:focus {
+    transform: none;
+    color: var(--color-bg);
   }
 
   /* Header: no divider — space only */
@@ -106,6 +143,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-s);
+    min-height: 24px;
     font-weight: var(--font-weight-bold);
     text-decoration: none;
   }
@@ -115,7 +153,8 @@
   }
 
   .site-name {
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .profile-picture {
@@ -134,43 +173,57 @@
   }
 
   nav a {
-    text-decoration: none;
-  }
-
-  nav a:hover {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: var(--font-size-s);
     background-color: var(--color-surface);
+    color: var(--color-text);
     border-radius: var(--radius-pill);
     padding: 0.35em 0.85em;
   }
 
-  /* Project list */
+  /* Full-width case sections */
   .project-list {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-xl);
   }
 
-  @media (min-width: 800px) {
-    .project-list {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--space-l);
-      row-gap: var(--space-xl);
-    }
-  }
-
-  .project-card {
+  .project-section {
     display: flex;
     flex-direction: column;
     gap: var(--space);
   }
 
-  .project-card-media img {
+  .project-copy p {
+    margin-bottom: 0;
+  }
+
+  .project-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+
+  .project-section h2 {
+    font-size: var(--font-size-l);
+    margin: 0;
+    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .project-image,
+  .case-hero {
     display: block;
     width: 100%;
     height: auto;
@@ -178,38 +231,28 @@
     margin: 0;
   }
 
-  .project-card h2 {
-    font-size: var(--font-size-l);
-    margin: 0;
-    letter-spacing: -0.02em;
-    font-weight: var(--font-weight-bold);
+  .project-link,
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: 0.15em;
+    color: var(--color-text);
+    background: none;
+    font-weight: var(--font-weight-regular);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
   }
 
-  .project-card p {
-    margin-bottom: 0;
-  }
-
-  .project-card-body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-s);
-    padding-inline: 0.15rem;
-  }
-
-  .button {
-    display: inline-block;
-    padding: 0.45em 1.15em;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    text-decoration: none;
-    font-size: var(--font-size-s);
-  }
-
-  .button:hover {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-    text-decoration: none;
+  .project-link:hover,
+  .project-link:focus-visible,
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-style: solid;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
   }
 
   /* Case and contact pages */
@@ -218,11 +261,22 @@
   }
 
   .case-article {
-    max-width: 56rem;
+    max-width: none;
+  }
+
+  .case-article > h1,
+  .case-article > p,
+  .case-article > h2,
+  .case-article > h3 {
+    max-width: var(--measure);
   }
 
   .case-paragraph {
     max-width: var(--measure);
+  }
+
+  .case-hero {
+    margin-block: var(--space) var(--space-l);
   }
 
   .case-article img {
@@ -263,5 +317,20 @@
     .grid-cols-2-lg {
       grid-template-columns: 1fr 1fr;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

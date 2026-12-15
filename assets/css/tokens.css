@@ -32,15 +32,16 @@
     --font-weight-regular: 400;
     --font-weight-medium: 500;
     --font-weight-bold: 600;
-    --line-height: 1.6;
+    --line-height: 1.5;
     --line-height-heading: 1.15;
+    --rhythm: calc(var(--font-size-m) * var(--line-height));
 
-    --space-s: 0.75rem;
-    --space: 1.5rem;
-    --space-l: 3rem;
-    --space-xl: 5rem;
-    --measure: 40rem;
-    --max-width: 72rem;
+    --space-s: calc(var(--rhythm) * 0.5);
+    --space: var(--rhythm);
+    --space-l: calc(var(--rhythm) * 2);
+    --space-xl: calc(var(--rhythm) * 3);
+    --measure: 68ch;
+    --max-width: 86rem;
 
     --radius: 24px;
     --radius-pill: 9999px;

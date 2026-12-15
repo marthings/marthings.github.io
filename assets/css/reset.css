@@ -13,6 +13,9 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    hanging-punctuation: first last;
   }
 
   :focus-visible {
@@ -29,7 +32,7 @@
   }
 
   body {
-    line-height: 1.6;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 

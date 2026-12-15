@@ -1,18 +1,21 @@
 {% comment %}
-  Project card: rounded image on white, title, summary,
-  and a pill link or coming-soon note. Pass the collection document as `project`.
+  Full-width case section: large image, title, summary,
+  and a text link or coming-soon note. Pass the collection document as `project`.
 {% endcomment %}
-<article class="project-card">
-  <div class="project-card-media">
-    <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.cover_alt }}">
-  </div>
-  <div class="project-card-body">
-    <h2>{{ include.project.title }}</h2>
+<article class="project-section">
+  <div class="project-copy">
+    <h2 style="view-transition-name: case-title-{{ include.project.slug }};">{{ include.project.title }}</h2>
     <p>{{ include.project.summary }}</p>
     {% if include.project.status == 'publicerad' %}
-      <p><a class="button" href="{{ '/case/' | append: include.project.slug | relative_url }}">Spana in</a></p>
+      <p><a class="project-link" href="{{ '/case/' | append: include.project.slug | relative_url }}">Spana in</a></p>
     {% else %}
       <p class="muted">Mer kommer snart</p>
     {% endif %}
   </div>
+  <img
+    class="project-image"
+    src="{{ include.project.cover | relative_url }}"
+    alt="{{ include.project.cover_alt }}"
+    style="view-transition-name: case-{{ include.project.slug }};"
+  >
 </article>
