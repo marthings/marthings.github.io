@@ -3,13 +3,11 @@
   <head>
     {% include head.html %}
   </head>
-  <body class="{% if page.color %}case bg-{{ page.color }} text-{{ page.color }}{% else %}{{ page.class }}{% endif %}">
-
+  <body>
     {% include header.html %}
 
     <main>
       {{ content }}
     </main>
-
   </body>
 </html>

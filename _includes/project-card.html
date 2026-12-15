@@ -1,18 +1,16 @@
 {% comment %}
-  Case card matching the original hand-written markup on index.html.
+  Project card: image, title, summary, and a link or coming-soon note.
   Pass the collection document as `project`.
 {% endcomment %}
-<section class="case-card{% if include.project.order %} case{{ include.project.order }}{% endif %} mb-2 bg-{{ include.project.color }} text-{{ include.project.color }} rounded-lg">
-  <div class="case-card-image">
-    <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.cover_alt }}" class="case-image">
-  </div>
-  <div class="case-card-content">
-    <h2 class="case-title text-xl mb-1">{{ include.project.title }}</h2>
-    <p class="text-base mb-4">{{ include.project.summary }}</p>
+<article class="project-card">
+  <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.cover_alt }}">
+  <div class="project-card-body">
+    <h2>{{ include.project.title }}</h2>
+    <p>{{ include.project.summary }}</p>
     {% if include.project.status == 'publicerad' %}
-      <a href="{{ '/case/' | append: include.project.slug | relative_url }}" class="text-base link">Spana in</a>
+      <p><a href="{{ '/case/' | append: include.project.slug | relative_url }}">Spana in</a></p>
     {% else %}
-      <p class="text-gray-500 italic">Mer kommer snart</p>
+      <p class="muted">Mer kommer snart</p>
     {% endif %}
   </div>
-</section>
+</article>
