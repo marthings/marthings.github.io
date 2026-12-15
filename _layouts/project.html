@@ -1,13 +1,21 @@
 ---
 layout: default
 ---
-<article class="case-article{% if page.order %} case{{ page.order }}{% endif %}">
-  <h1 class="case-title mt-5 mb-2">{{ page.heading | default: page.title }}</h1>
+<article class="case-article">
+  <h1 style="view-transition-name: case-title-{{ page.slug }};">{{ page.heading | default: page.title }}</h1>
   {% if page.intro %}
-  <p class="case-intro lead mb-2">{{ page.intro }}</p>
+  <p class="lead">{{ page.intro }}</p>
   {% endif %}
   {% if page.role %}
-  <p class="mb-8"><strong>Roll:</strong> {{ page.role }}</p>
+    <p class="muted"><strong>Roll:</strong> {{ page.role }}</p>
+  {% endif %}
+  {% if page.cover %}
+  <img
+    class="case-hero"
+    src="{{ page.cover | relative_url }}"
+    alt="{{ page.cover_alt }}"
+    style="view-transition-name: case-{{ page.slug }};"
+  >
   {% endif %}
   {{ content }}
 </article>
