@@ -99,6 +99,16 @@
     align-items: center;
     gap: var(--space-s);
     font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  .site-brand span {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-brand:hover span {
+    text-decoration-thickness: 2px;
   }
 
   .profile-picture {
@@ -142,6 +152,7 @@
 
   .project-card img {
     margin-bottom: var(--space-s);
+    border: 1px solid var(--color-muted);
   }
 
   .project-card h2 {
