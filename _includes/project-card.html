@@ -1,14 +1,16 @@
 {% comment %}
-  Project card: image, title, summary, and a link or coming-soon note.
-  Pass the collection document as `project`.
+  Project card: rounded image tile on a light surface, title, summary,
+  and a pill link or coming-soon note. Pass the collection document as `project`.
 {% endcomment %}
 <article class="project-card">
-  <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.cover_alt }}">
+  <div class="project-card-media">
+    <img src="{{ include.project.cover | relative_url }}" alt="{{ include.project.cover_alt }}">
+  </div>
   <div class="project-card-body">
     <h2>{{ include.project.title }}</h2>
     <p>{{ include.project.summary }}</p>
     {% if include.project.status == 'publicerad' %}
-      <p><a href="{{ '/case/' | append: include.project.slug | relative_url }}">Spana in</a></p>
+      <p><a class="button" href="{{ '/case/' | append: include.project.slug | relative_url }}">Spana in</a></p>
     {% else %}
       <p class="muted">Mer kommer snart</p>
     {% endif %}

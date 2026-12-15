@@ -13,7 +13,7 @@
 
   @media (min-width: 768px) {
     body {
-      padding: var(--space-l);
+      padding: var(--space-l) var(--space-l) var(--space-xl);
     }
   }
 
@@ -22,6 +22,7 @@
   h3 {
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-heading);
+    letter-spacing: -0.03em;
   }
 
   h1 {
@@ -37,6 +38,7 @@
 
   h3 {
     font-size: var(--font-size-m);
+    letter-spacing: 0;
     margin-top: var(--space);
     margin-bottom: var(--space-s);
   }
@@ -82,16 +84,20 @@
     margin-bottom: var(--space);
   }
 
-  /* Header */
+  .hero-title {
+    max-width: 16ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  /* Header: no divider — space only */
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space);
     flex-wrap: wrap;
-    padding-bottom: var(--space);
+    padding-block: var(--space-s) var(--space-l);
     margin-bottom: var(--space-l);
-    border-bottom: 1px solid var(--color-muted);
   }
 
   .site-brand {
@@ -102,13 +108,12 @@
     text-decoration: none;
   }
 
-  .site-brand span {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
+  .site-brand:hover {
+    text-decoration: none;
   }
 
-  .site-brand:hover span {
-    text-decoration-thickness: 2px;
+  .site-name {
+    text-decoration: none;
   }
 
   .profile-picture {
@@ -116,6 +121,7 @@
     height: 40px;
     object-fit: cover;
     flex-shrink: 0;
+    border-radius: var(--radius-pill);
   }
 
   nav {
@@ -125,10 +131,20 @@
     flex-wrap: wrap;
   }
 
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
   .badge {
     font-size: var(--font-size-s);
-    border: 1px solid var(--color-muted);
-    padding: 0.15em 0.5em;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-pill);
+    padding: 0.35em 0.85em;
   }
 
   /* Project list */
@@ -141,23 +157,35 @@
   @media (min-width: 800px) {
     .project-list {
       grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-l);
+      row-gap: var(--space-xl);
     }
   }
 
   .project-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
+    gap: var(--space);
   }
 
-  .project-card img {
-    margin-bottom: var(--space-s);
-    border: 1px solid var(--color-muted);
+  .project-card-media {
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    padding: var(--space-s);
+  }
+
+  .project-card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin: 0;
   }
 
   .project-card h2 {
     font-size: var(--font-size-l);
     margin: 0;
+    letter-spacing: -0.02em;
   }
 
   .project-card p {
@@ -167,7 +195,24 @@
   .project-card-body {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-s);
+    padding-inline: 0.15rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.45em 1.15em;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    text-decoration: none;
+    font-size: var(--font-size-s);
+  }
+
+  .button:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    text-decoration: none;
   }
 
   /* Case and contact pages */
@@ -184,6 +229,8 @@
   }
 
   .case-article img {
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
     margin-bottom: var(--space-l);
   }
 
@@ -201,7 +248,7 @@
   }
 
   .rounded-lg {
-    border-radius: 0;
+    border-radius: var(--radius);
   }
 
   .grid {
