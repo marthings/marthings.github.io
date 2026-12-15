@@ -1,0 +1,17 @@
+---
+title: Egna projekt
+layout: default
+exclude: true
+permalink: /projekt/
+---
+
+<h1 class="mt-8 mb-8 text-2xl">Egna projekt</h1>
+
+{% assign own_projects = site.projects | where: 'kind', 'eget' | sort: 'order' %}
+{% if own_projects.size == 0 %}
+  <p class="text-base">Inga egna projekt här än — de dyker upp så fort något är redo att visas.</p>
+{% else %}
+  {% for project in own_projects %}
+    {% include project-card.html project=project %}
+  {% endfor %}
+{% endif %}
